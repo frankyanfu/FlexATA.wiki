@@ -1,24 +1,50 @@
-# Form Assembly Package
+# FlexATA Package
 
-Welcome to the Form Assembly package! This package is designed to facilitate the assembly of forms from a pool of items using linear programming techniques. It allows users to define various constraints and objectives related to form assembly, making it a powerful tool for educational assessments and other applications.
+Welcome to the FlexATA wiki! This documentation serves as a comprehensive guide to the FlexATA package, a powerful tool designed for form assembly and optimization. FlexATA allows users to create forms from a pool of items while adhering to various constraints and objectives, making it ideal for educational assessments and other applications.
 
-## Purpose
+## Overview
 
-The Form Assembly package provides a structured approach to create forms while considering multiple factors such as item difficulty, domain, and item usage constraints. It is particularly useful for educators and researchers who need to assemble assessments that meet specific criteria.
+FlexATA provides a flexible and efficient way to assemble forms by utilizing advanced algorithms and constraints. The package includes features such as:
 
-## Features
+- **Content Constraints**: Control the distribution of item types across forms.
+- **Information Constraints**: Ensure that forms meet specific information requirements based on item characteristics.
+- **Enemy Constraints**: Prevent certain items from appearing together in the same form.
+- **Set Constraints**: Manage the inclusion of items from predefined sets.
 
-- Define and solve linear programming problems for form assembly.
-- Support for various constraints including content, information, enemy, and set constraints.
-- Ability to customize objectives for form assembly.
-- Integration with popular solvers like CBC and CPLEX.
+## Getting Started
 
-## Table of Contents
+To begin using FlexATA, please refer to the [Getting Started](Getting-Started.md) guide, which includes installation instructions and basic usage examples.
 
-- [Getting Started](Getting-Started.md): Instructions on how to install and set up the package.
-- [API Reference](API-Reference.md): Detailed documentation of the package's API.
-- [Examples](Examples.md): Practical examples showcasing how to use the package.
-- [FAQ](FAQ.md): Answers to frequently asked questions about the package.
-- [Contributing](Contributing.md): Guidelines for contributing to the package.
+## Examples
 
-We hope you find the Form Assembly package useful for your form assembly needs!
+Explore practical examples of how to use FlexATA in the [Examples](Examples) directory:
+
+- [Example Form Pair](Examples/Example-Form-Pair.md): Learn how to utilize the FormPair functionality.
+- [Example Information](Examples/Example-Information.md): Discover how to apply information constraints.
+- [Example Enemy](Examples/Example-Enemy.md): Implement enemy constraints in form assembly.
+- [Example Set](Examples/Example-Set.md): Understand the use of set constraints.
+- [Example Content](Examples/Example-Content.md): Apply content constraints effectively.
+
+## API Reference
+
+For detailed documentation on the API, visit the [API Reference](API-Reference) directory:
+
+- [FormBuilder](API-Reference/FormBuilder.md): Documentation for the FormBuilder class.
+- [Utility](API-Reference/Utility.md): Information on utility functions available in FlexATA.
+- [Data Structure](API-Reference/Data-Structure.md): Overview of data structures used within the package.
+
+## Installation
+
+Follow the instructions in the [Installation](Installation.md) guide to set up FlexATA on your system.
+
+## Contributing
+
+Interested in contributing? Check out the [Contributing](Contributing.md) guidelines for information on how to get involved.
+
+## FAQ
+
+Have questions? Visit the [FAQ](FAQ.md) section for answers to common inquiries about the FlexATA package.
+
+---
+
+Thank you for using FlexATA! We hope this documentation helps you effectively utilize the package for your form assembly needs.

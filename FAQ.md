@@ -1,36 +1,42 @@
 # Frequently Asked Questions (FAQ)
 
-## 1. What is the purpose of the form_assembly package?
-The form_assembly package is designed to facilitate the assembly of forms from a pool of items while adhering to various constraints and objectives. It utilizes linear programming to optimize the selection of items based on specified criteria.
+## What is FlexATA?
 
-## 2. How do I install the form_assembly package?
-You can install the package using pip. Ensure you have Python and pip installed, then run:
-```
-pip install form_assembly
-```
+FlexATA is a Python package designed for assembling forms from a pool of items while considering various constraints such as content, difficulty, and item usage. It is particularly useful in educational assessment contexts.
 
-## 3. What are the prerequisites for using this package?
-Before using the form_assembly package, ensure you have the following:
-- Python 3.6 or higher
-- Required libraries: `pandas`, `pulp`, and any other dependencies specified in the package documentation.
+## How do I install FlexATA?
 
-## 4. How do I create a form using the package?
-To create a form, you need to:
-1. Initialize the `form_assembly` class.
-2. Set the necessary parameters such as the item pool, number of forms, and constraints.
-3. Call the `solve_problem` method to find the optimal solution.
+You can install FlexATA using pip. For detailed installation instructions, please refer to the [Installation.md](Installation.md) file.
 
-## 5. Can I customize the constraints for form assembly?
-Yes, the package allows you to customize various constraints, including content constraints, enemy constraints, and item usage constraints. You can add these constraints using the provided methods in the `form_assembly` class.
+## What are the main features of FlexATA?
 
-## 6. What solvers are supported by the package?
-The form_assembly package supports the CBC and CPLEX solvers for solving linear programming problems. You can specify the solver when calling the `solve_problem` method.
+FlexATA offers several features, including:
+- Form assembly with customizable constraints
+- Support for information-based item selection
+- Ability to handle enemy item constraints
+- Set constraints for grouping items
+- Flexible configuration for different assessment needs
 
-## 7. How can I contribute to the form_assembly package?
-We welcome contributions! Please refer to the `Contributing.md` file for guidelines on how to report issues, submit pull requests, and adhere to coding standards.
+## How can I get started with FlexATA?
 
-## 8. Where can I find examples of how to use the package?
-You can find practical examples in the `Examples.md` file, which showcases various use cases and code snippets demonstrating how to utilize the package effectively.
+To get started, check the [Getting-Started.md](Getting-Started.md) file, which provides step-by-step instructions on setting up the package and running your first form assembly.
 
-## 9. Who do I contact for support or questions?
-For support or questions, please open an issue in the project's GitHub repository, and we will do our best to assist you.
+## Where can I find examples of how to use FlexATA?
+
+You can find practical examples in the [Examples](Examples) directory. Each example file demonstrates different functionalities of the FlexATA package.
+
+## How do I contribute to FlexATA?
+
+If you would like to contribute to the FlexATA package, please refer to the [Contributing.md](Contributing.md) file for guidelines on how to submit issues, propose changes, and adhere to coding standards.
+
+## Who do I contact for support?
+
+For support, you can reach out through the project's issue tracker on GitHub or contact the maintainers directly if their information is provided in the repository.
+
+## Are there any known issues with FlexATA?
+
+For a list of known issues and updates, please check the project's issue tracker on GitHub. You can also report any new issues you encounter.
+
+## Can I use FlexATA for commercial purposes?
+
+Please refer to the licensing information provided in the repository to understand the terms under which you can use FlexATA for commercial purposes.
