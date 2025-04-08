@@ -45,25 +45,6 @@ difficulty_values_range = {
 }
 ```
 
-## 3. Form Variables
-
-The **Form Variables** are binary decision variables that indicate whether a specific item is included in a particular form. These variables are created dynamically based on the number of forms and items per form.
-
-### Example Structure
-
-```python
-items = LpVariable.dicts("item", (range(pool_size), range(number_of_forms)), cat='Binary')
-```
-
-## 4. Information Metrics
-
-FlexATA calculates information metrics for each form based on the items selected and their IRT parameters. This information is used to ensure that the forms meet the desired information targets at specified theta points.
-
-### Example Structure
-
-```python
-information_all = [[fisher_info(a, b, c, theta) for a, b, c in zip(irt_a, irt_b, irt_c)] for theta in theta_points]
-```
 
 ## Conclusion
 
