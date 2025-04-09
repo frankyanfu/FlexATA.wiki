@@ -24,6 +24,13 @@ if __name__ == '__main__':
     sp.number_of_items_per_form = 10
     sp.create_item_by_form_variables()
 
+    # create delta variable
+    sp.create_delta_variables()
+    sp.item_id_column = "ItemID"
+    sp.irt_a_column="IRT_a"
+    sp.irt_b_column="IRT_b"
+    sp.irt_c_column="IRT_c"
+
     # Add content constraints to the problem
     domain_column = "Domain"
     domain_values_range = {"Domain_A": [7, 7],
@@ -51,6 +58,9 @@ if __name__ == '__main__':
         theta_points=[-0.6, -0.4, 0.2, 0.4],
         info_targets=[2.7, 4, 4, 2.7])
 
+    # add delta as objective
+    sp.add_delta_as_objective()
+    
     # Solve the problem
     sp.solve_problem(
         timeLimit=60,

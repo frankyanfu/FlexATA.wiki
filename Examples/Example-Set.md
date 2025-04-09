@@ -84,7 +84,7 @@ if __name__ == "__main__":
                 common_items = set(selected_items_r) & set(selected_items_c)
                 print(f"Common items between form {r} and form {c}: {common_items}")
 
-    # Check the set constraints
+    # Validate the sets within each form
     for r in range(sp.number_of_forms):
         set_count = items_selected[r].groupby("SetID").count()
         for set_id in set_count.index:
