@@ -7,12 +7,14 @@ Thank you for your interest in contributing to the FlexATA package! We welcome c
 1. **Fork the Repository**: Start by forking the FlexATA repository to your own GitHub account. This allows you to make changes without affecting the original project.
 
 2. **Clone Your Fork**: Clone your forked repository to your local machine using the following command:
-   ```
+
+   ```bash
    git clone https://github.com/your-username/FlexATA.git
    ```
 
 3. **Create a New Branch**: Before making any changes, create a new branch for your feature or bug fix:
-   ```
+
+   ```bash
    git checkout -b your-feature-branch
    ```
 
@@ -21,12 +23,14 @@ Thank you for your interest in contributing to the FlexATA package! We welcome c
 5. **Test Your Changes**: Ensure that your changes work as expected and do not introduce any new issues. Run any existing tests and add new tests if necessary.
 
 6. **Commit Your Changes**: Once you are satisfied with your changes, commit them with a clear and descriptive message:
-   ```
+
+   ```bash
    git commit -m "Add a brief description of your changes"
    ```
 
 7. **Push to Your Fork**: Push your changes to your forked repository:
-   ```
+
+   ```bash
    git push origin your-feature-branch
    ```
 

@@ -10,6 +10,7 @@ FlexATA provides a flexible and efficient way to assemble forms by utilizing adv
 - **Information Constraints**: Ensure that forms meet specific information requirements based on item characteristics.
 - **Enemy Constraints**: Prevent certain items from appearing together in the same form.
 - **Set Constraints**: Manage the inclusion of items from predefined sets.
+- **Weight Optimization**: Incorporate weights into the assembly process for enhanced optimization.
 
 ## Getting Started
 
@@ -20,10 +21,12 @@ To begin using FlexATA, please refer to the [Getting Started](Getting-Started.md
 Explore practical examples of how to use FlexATA in the [Examples](Examples) directory:
 
 - [Example Form Pair](Examples/Example-Form-Pair.md): Learn how to utilize the FormPair functionality.
-- [Example Information](Examples/Example-Information.md): Discover how to apply information constraints.
+- [Example Parallel Information](Examples/Example-Parallel-Information.md):Make parellel forms based on the information.
+- [Example Information Constraints](Examples/Example-Information-Constraints.md): Apply information constraints.
 - [Example Enemy](Examples/Example-Enemy.md): Implement enemy constraints in form assembly.
 - [Example Set](Examples/Example-Set.md): Understand the use of set constraints.
 - [Example Content](Examples/Example-Content.md): Apply content constraints effectively.
+- [Example Weights](Examples/Example-Weights.md)
 
 ## API Reference
 

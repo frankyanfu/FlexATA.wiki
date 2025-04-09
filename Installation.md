@@ -9,33 +9,38 @@ Before installing the FlexATA package, ensure that you have the following prereq
 
 ## Installation Steps
 
-1. **Clone the Repository**: 
+1. **Clone the Repository**:
    Open your terminal and clone the FlexATA repository using the following command:
-   ```
+
+   ```bash
    git clone https://github.com/yourusername/FlexATA.git
    ```
 
-2. **Navigate to the Directory**: 
+2. **Navigate to the Directory**:
    Change your working directory to the cloned repository:
-   ```
+
+   ```bash
    cd FlexATA
    ```
 
-3. **Install Required Packages**: 
+3. **Install Required Packages**:
    Use pip to install the required packages. You can do this by running:
-   ```
+
+   ```bash
    pip install -r requirements.txt
    ```
 
-4. **Install FlexATA**: 
+4. **Install FlexATA**:
    Finally, install the FlexATA package using pip:
-   ```
+
+   ```bash
    pip install .
    ```
 
 ## Verification
 
 To verify that the installation was successful, you can run the following command in your Python environment:
+
 ```python
 import FlexATA
 print(FlexATA.__version__)

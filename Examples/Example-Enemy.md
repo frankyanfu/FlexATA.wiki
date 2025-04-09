@@ -1,14 +1,6 @@
 # Example of Implementing Enemy Constraints in FlexATA
 
-This document provides a practical example of how to implement enemy constraints in form assembly using the FlexATA package. Enemy constraints ensure that certain items (or questions) do not appear together in the same form, which can be crucial for maintaining the integrity of assessments.
-
-## Overview
-
-In this example, we will demonstrate how to set up enemy constraints using the `FormBuilder` class from the FlexATA package. We will read in an item pool and a list of enemy pairs, then create forms while ensuring that enemy items are not included together.
-
-## Prerequisites
-
-Before running the example, ensure that you have the FlexATA package installed and that you have access to the necessary data files, including the item pool and enemy pairs.
+This document provides an example of how to use the FlexATA package to implement enemy constraints in form assembly. Enemy constraints ensure that certain items, identified as "enemies," do not appear together in the same form. This is particularly useful in scenarios where specific items may conflict with each other, such as in testing or assessment contexts.
 
 ## Example Code
 
@@ -21,12 +13,13 @@ if __name__ == '__main__':
     # Read in the item pool data
     item_pool = read_in_data(data_name="pool").head(2000)
 
-    # Initialize the FormBuilder
     sp = FormBuilder()
     sp.pool = item_pool
-    sp.number_of_forms = 20
-    sp.number_of_items_per_form = 10
-    sp.create_item_by_form_variables()
+
+    sp.create_item_by_form_variables(
+        number_of_forms=20,
+        number_of_items_per_form=10
+    )
     sp.item_id_column = "ItemID"
 
     # Add content constraints to the problem
@@ -34,6 +27,7 @@ if __name__ == '__main__':
     domain_values_range = {"Domain_A": [7, 7],
                            "Domain_B": [3, 3]}
 
+    # Add the domain constraints to the problem
     sp.add_content_constraints_by_column(
         column_name=domain_column,
         values_range=domain_values_range)
@@ -44,6 +38,7 @@ if __name__ == '__main__':
                                 "Medium": [4, 4],
                                 "Hard": [3, 3]}
 
+    # Add the difficulty constraints for each form
     sp.add_content_constraints_by_column(
         column_name=difficulty_column,
         values_range=difficulty_values_range)
@@ -65,7 +60,7 @@ if __name__ == '__main__':
 
     # Solve the problem
     sp.solve_problem(
-        timeLimit=60,  # 1 minute time limit
+        timeLimit=60,  # 2 minutes time limit
         gapRel=0.01,  # relative gap of 1%
         gapAbs=0.01,  # absolute gap of 1%
         msg=True,  # print the solver messages
@@ -82,7 +77,7 @@ if __name__ == '__main__':
                 item_combined.append(selected_item)
         items_selected[r] = pd.concat(item_combined, axis=1).T
 
-    # Check for overlapping items across forms
+    # Check if there are overlapping items across forms
     for r in range(sp.number_of_forms):
         for c in range(sp.number_of_forms):
             if r < c:
@@ -91,7 +86,7 @@ if __name__ == '__main__':
                 common_items = set(selected_items_r) & set(selected_items_c)
                 print(f"Common items between form {r} and form {c}: {common_items}")
 
-    # Check for enemy pairs in the same form
+    # Check if there are any enemy pairs in the same form
     for r in range(sp.number_of_forms):
         selected_items = items_selected[r]["ItemID"].tolist()
         enemy_pairs_in_form = enemy_pairs[enemy_pairs["ItemID"].isin(selected_items) & enemy_pairs["EnemyID"].isin(selected_items)]
@@ -100,13 +95,10 @@ if __name__ == '__main__':
 
 ## Explanation
 
-1. **Initialization**: We start by importing necessary libraries and reading in the item pool and enemy pairs.
-2. **FormBuilder Setup**: We create an instance of `FormBuilder`, set the number of forms and items per form, and define the item pool.
-3. **Constraints**: We add content constraints based on domains and difficulty levels, ensuring that items are used appropriately.
-4. **Enemy Constraints**: We read in enemy pairs and add constraints to ensure that enemy items do not appear together in the same form.
-5. **Solving the Problem**: We call the `solve_problem` method to find an optimal solution while adhering to the defined constraints.
-6. **Results**: Finally, we check for overlapping items across forms and report any enemy pairs found in the same form.
+1. **Item Pool**: The item pool is read from a data source, and a `FormBuilder` instance is created.
+2. **Form Creation**: The number of forms and items per form are specified.
+3. **Content Constraints**: Domain and difficulty constraints are added to ensure that the forms meet specific content requirements.
+4. **Enemy Constraints**: Enemy pairs are read from a data source, and constraints are added to ensure that enemy items do not appear together in the same form.
+5. **Problem Solving**: The problem is solved using the specified solver, and the results are printed, including any overlapping items and enemy pairs in the forms.
 
-## Conclusion
-
-This example illustrates how to effectively implement enemy constraints in form assembly using the FlexATA package. By following this guide, users can ensure that their assessments maintain the necessary integrity by avoiding the inclusion of conflicting items.
+This example demonstrates how to effectively manage item relationships in form assembly using the FlexATA package.

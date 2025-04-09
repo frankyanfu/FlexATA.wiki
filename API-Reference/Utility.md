@@ -9,6 +9,7 @@ The `utility.py` module in the FlexATA package provides essential utility functi
 Calculates the Three-Parameter Logistic (3PL) model probability for a given item based on its IRT parameters and a specified theta value.
 
 #### Parameters:
+
 - **a** (float): IRT a-parameter (discrimination).
 - **b** (float): IRT b-parameter (difficulty).
 - **c** (float): IRT c-parameter (guessing).
@@ -16,6 +17,7 @@ Calculates the Three-Parameter Logistic (3PL) model probability for a given item
 - **D** (float, optional): Scaling factor, default is 1.702.
 
 #### Returns:
+
 - **float**: The probability of a correct response.
 
 ---
@@ -25,6 +27,7 @@ Calculates the Three-Parameter Logistic (3PL) model probability for a given item
 Calculates the Fisher information of an item based on its IRT parameters and a specified theta value.
 
 #### Parameters:
+
 - **a** (float): IRT a-parameter (discrimination).
 - **b** (float): IRT b-parameter (difficulty).
 - **c** (float): IRT c-parameter (guessing).
@@ -32,6 +35,7 @@ Calculates the Fisher information of an item based on its IRT parameters and a s
 - **D** (float, optional): Scaling factor, default is 1.702.
 
 #### Returns:
+
 - **float**: The Fisher information value.
 
 ---
@@ -41,12 +45,15 @@ Calculates the Fisher information of an item based on its IRT parameters and a s
 Reads in data from Excel files based on the specified data name.
 
 #### Parameters:
+
 - **data_name** (str): The name of the data to read. Must be either "pool" or "enemy".
 
 #### Returns:
+
 - **DataFrame**: A pandas DataFrame containing the data read from the specified Excel file.
 
 #### Raises:
+
 - **ValueError**: If `data_name` is not "pool" or "enemy".
 
 ---

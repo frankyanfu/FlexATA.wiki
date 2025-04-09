@@ -1,27 +1,29 @@
 # Example of Using Set Constraints in FlexATA
 
-This document provides an example of how to implement set constraints using the FlexATA package. Set constraints are useful for ensuring that a specific number of items from defined sets are included in each form during the assembly process.
+This document provides an example of how to use set constraints in form assembly using the FlexATA package. Set constraints allow you to manage item sets effectively, ensuring that a specified number of items from each set are included in the forms created.
 
 ## Overview
 
-In this example, we will demonstrate how to set up a form assembly problem with set constraints. We will define the item pool, specify the number of forms and items per form, and apply the set constraints to ensure that a certain number of items from each set are included in the forms.
+In this example, we will demonstrate how to create forms with specific set constraints. We will define a set of items and ensure that each form contains a defined number of items from these sets.
 
-## Code Example
+## Example Code
 
 ```python
 import pandas as pd
 from FlexATA.form_builder import FormBuilder
 from FlexATA.utility import read_in_data
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     # Read in the item pool data
     item_pool = read_in_data(data_name="pool").head(4000)
 
     sp = FormBuilder()
     sp.pool = item_pool
-    sp.number_of_forms = 5
-    sp.number_of_items_per_form = 10
-    sp.create_item_by_form_variables()
+
+    sp.create_item_by_form_variables(
+        number_of_forms=5,
+        number_of_items_per_form=10
+    )
 
     # Add content constraints to the problem
     domain_column = "Domain"
@@ -83,23 +85,17 @@ if __name__ == "__main__":
                 selected_items_c = items_selected[c]["ItemID"].tolist()
                 common_items = set(selected_items_r) & set(selected_items_c)
                 print(f"Common items between form {r} and form {c}: {common_items}")
-
-    # Validate the sets within each form
-    for r in range(sp.number_of_forms):
-        set_count = items_selected[r].groupby("SetID").count()
-        for set_id in set_count.index:
-            print(f"Form {r}: SetID: {set_id}, Item Count: {set_count.loc[set_id]['ItemID']}")
 ```
 
 ## Explanation
 
-1. **Item Pool**: The item pool is read from a data source, and the first 4000 items are selected for use.
-2. **FormBuilder Initialization**: An instance of `FormBuilder` is created, and the number of forms and items per form are specified.
+1. **Item Pool**: The item pool is read from a data source, and a subset is selected for form assembly.
+2. **Form Creation**: The `create_item_by_form_variables` method is used to define the number of forms and items per form.
 3. **Content Constraints**: Domain and difficulty constraints are added to ensure that the forms meet specific content requirements.
-4. **Set Constraints**: The `add_set_constraints` method is used to enforce that a specific number of items from each set are included in the forms.
-5. **Problem Solving**: The problem is solved using the specified solver, and the status of the solution is printed.
-6. **Results**: The selected items for each form are displayed, along with checks for overlapping items and set constraints.
+4. **Set Constraints**: The `add_set_constraints` method is used to specify that each form must include a certain number of items from defined sets.
+5. **Solving the Problem**: The `solve_problem` method is called to find an optimal solution based on the defined constraints.
+6. **Results**: The selected items for each form are printed, along with any overlapping items between forms.
 
 ## Conclusion
 
-This example illustrates how to effectively use set constraints in the FlexATA package to control the composition of forms during assembly. By applying these constraints, users can ensure that their forms meet specific requirements related to item sets.
+This example illustrates how to effectively use set constraints in the FlexATA package to manage item sets during form assembly. By applying these constraints, you can ensure that your forms meet specific requirements while maintaining the integrity of the item sets.

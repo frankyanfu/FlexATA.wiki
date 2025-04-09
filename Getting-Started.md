@@ -16,7 +16,7 @@ To install the FlexATA package, follow these steps:
 1. Open your terminal or command prompt.
 2. Run the following command to install FlexATA via pip:
 
-   ```
+   ```bash
    pip install FlexATA
    ```
 

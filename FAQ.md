@@ -11,6 +11,7 @@ You can install FlexATA using pip. For detailed installation instructions, pleas
 ## What are the main features of FlexATA?
 
 FlexATA offers several features, including:
+
 - Form assembly with customizable constraints
 - Support for information-based item selection
 - Ability to handle enemy item constraints
