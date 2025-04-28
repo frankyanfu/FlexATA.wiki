@@ -26,7 +26,7 @@ Explore practical examples of how to use FlexATA in the [Examples](Examples) dir
 - [Example Enemy](Examples/Example-Enemy.md): Implement enemy constraints in form assembly.
 - [Example Set](Examples/Example-Set.md): Understand the use of set constraints.
 - [Example Content](Examples/Example-Content.md): Apply content constraints effectively.
-- [Example Weights](Examples/Example-Weights.md)
+- [Example Weights](Examples/Example-Weights.md): Prioritize certain items.
 
 ## API Reference
 

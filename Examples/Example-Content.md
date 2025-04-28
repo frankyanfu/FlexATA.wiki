@@ -27,8 +27,9 @@ if __name__ == '__main__':
 
     # Add content constraints to the problem
     domain_column = "Domain"
-    domain_values_range = {"Domain_A": [4, 4],
-                           "Domain_B": [6, 6]}
+    domain_values_range = {
+        "Domain_A": [4, 4],
+        "Domain_B": [6, 6]}
 
     # Add the domain constraints to the problem
     sp.add_content_constraints_by_column(
@@ -37,9 +38,10 @@ if __name__ == '__main__':
 
     # Specify the difficulty level for each form
     difficulty_column = "Difficulty"
-    difficulty_values_range = {"Easy": [3, 3],
-                                "Medium": [4, 4],
-                                "Hard": [3, 3]}
+    difficulty_values_range = {
+        "Easy": [3, 3],
+        "Medium": [4, 4],
+        "Hard": [3, 3]}
 
     # Add the difficulty constraints for each form
     sp.add_content_constraints_by_column(

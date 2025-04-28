@@ -27,29 +27,51 @@ if __name__ == "__main__":
         number_of_items_per_form=10
     )
 
-    # Specify the IRT parameters
+    # Specify the column for item ID
     sp.item_id_column = "ItemID"
+    # Specify the IRT parameters
     sp.irt_a_column = "IRT_a"
     sp.irt_b_column = "IRT_b"
     sp.irt_c_column = "IRT_c"
 
     # Add content constraints
     domain_column = "Domain"
-    domain_values_range = {"Domain_A": [7, 7], "Domain_B": [3, 3]}
-    sp.add_content_constraints_by_column(column_name=domain_column, values_range=domain_values_range)
+    domain_values_range = {
+        "Domain_A": [7, 7], 
+        "Domain_B": [3, 3]}
+    sp.add_content_constraints_by_column(
+        column_name=domain_column, 
+        values_range=domain_values_range)
 
     # Specify difficulty levels
     difficulty_column = "Difficulty"
-    difficulty_values_range = {"Easy": [3, 3], "Medium": [4, 4], "Hard": [3, 3]}
-    sp.add_content_constraints_by_column(column_name=difficulty_column, values_range=difficulty_values_range)
+    difficulty_values_range = {
+        "Easy": [3, 3], 
+        "Medium": [4, 4],
+        "Hard": [3, 3]}
+    sp.add_content_constraints_by_column(
+        column_name=difficulty_column, 
+        values_range=difficulty_values_range)
 
     # Item usage constraints
-    sp.add_item_usage_constraints(min_usage=0, max_usage=1)
+    sp.add_item_usage_constraints(
+        min_usage=0, 
+        max_usage=1)
 
-    # Add information constraints
+    # Add information constraints for four different theta points
+    # info target ranges (min and max) for each theta points are needed
+    # as_objective needs to be set False
     sp.add_information_based_on_theta_points(
-        theta_points=[-0.6, -0.4, 0.2, 0.4],
-        info_targets=[[2.5, 3], [3.5, 4.3], [3.5, 4.3], [2.5, 3]],
+        theta_points=[
+            -0.6,
+            -0.4,
+            0.2,
+            0.4],
+        info_targets=[
+            [2.5, 3], 
+            [3.5, 4.3], 
+            [3.5, 4.3], 
+            [2.5, 3]],
         as_objective=False
     )
 

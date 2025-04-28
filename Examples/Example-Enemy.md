@@ -1,6 +1,6 @@
-# Example of Implementing Enemy Constraints in FlexATA
+# Example of Implementing Enemy Item Constraints in FlexATA
 
-This document provides an example of how to use the FlexATA package to implement enemy constraints in form assembly. Enemy constraints ensure that certain items, identified as "enemies," do not appear together in the same form. This is particularly useful in scenarios where specific items may conflict with each other, such as in testing or assessment contexts.
+This document provides an example of how to use the FlexATA package to implement enemy item constraints in form assembly. Enemy item constraints ensure that certain items, identified as "enemies," do not appear together in the same form. This is particularly useful in scenarios where specific items may conflict with each other, such as in testing or assessment contexts.
 
 ## Example Code
 
@@ -24,8 +24,9 @@ if __name__ == '__main__':
 
     # Add content constraints to the problem
     domain_column = "Domain"
-    domain_values_range = {"Domain_A": [7, 7],
-                           "Domain_B": [3, 3]}
+    domain_values_range = {
+        "Domain_A": [7, 7],
+        "Domain_B": [3, 3]}
 
     # Add the domain constraints to the problem
     sp.add_content_constraints_by_column(
@@ -34,9 +35,10 @@ if __name__ == '__main__':
 
     # Specify the difficulty level for each form
     difficulty_column = "Difficulty"
-    difficulty_values_range = {"Easy": [3, 3],
-                                "Medium": [4, 4],
-                                "Hard": [3, 3]}
+    difficulty_values_range = {
+        "Easy": [3, 3],
+        "Medium": [4, 4],
+        "Hard": [3, 3]}
 
     # Add the difficulty constraints for each form
     sp.add_content_constraints_by_column(
@@ -98,7 +100,7 @@ if __name__ == '__main__':
 1. **Item Pool**: The item pool is read from a data source, and a `FormBuilder` instance is created.
 2. **Form Creation**: The number of forms and items per form are specified.
 3. **Content Constraints**: Domain and difficulty constraints are added to ensure that the forms meet specific content requirements.
-4. **Enemy Constraints**: Enemy pairs are read from a data source, and constraints are added to ensure that enemy items do not appear together in the same form.
+4. **Enemy Item Constraints**: Enemy item pairs are read from a data source, and constraints are added to ensure that enemy items do not appear together in the same form.
 5. **Problem Solving**: The problem is solved using the specified solver, and the results are printed, including any overlapping items and enemy pairs in the forms.
 
 This example demonstrates how to effectively manage item relationships in form assembly using the FlexATA package.

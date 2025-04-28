@@ -66,7 +66,11 @@ if __name__ == "__main__":
 
     # Add information constraints based on theta points
     sp.add_information_based_on_theta_points(
-        theta_points=[-0.6, -0.4, 0.2, 0.4],
+        theta_points=[
+            -0.6, 
+            -0.4, 
+            0.2, 
+            0.4],
         info_targets=[
             [2.7, 3],
             [4, 4.3],

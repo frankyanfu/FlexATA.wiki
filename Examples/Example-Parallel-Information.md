@@ -1,10 +1,10 @@
 # Example of Implementing Parallel Information Constraints in FlexATA
 
-This document illustrates how to implement parallel information constraints in form assembly using the FlexATA package. The goal is to ensure that the forms created provide balanced information across different theta points while adhering to specified constraints.
+This document illustrates how to create forms with parallel information using the FlexATA package. The goal is to ensure that the forms created provide balanced information across different theta points while adhering to specified constraints.
 
 ## Overview
 
-In many assessment scenarios, it is crucial to maintain a certain level of information across various forms. This example demonstrates how to set up and solve a problem using the `FormBuilder` class, focusing on parallel information constraints.
+In many assessment scenarios, it is crucial to maintain a certain level of information across various forms. This example demonstrates how to set up and solve a problem using the `FormBuilder` class, focusing on creating forms with parallel information.
 
 ## Example Code
 
@@ -57,6 +57,7 @@ if __name__ == "__main__":
         max_usage=1)
 
     # Add information constraints based on theta points
+    # if as_objective is true, only the first value of each information target will be used.
     sp.add_information_based_on_theta_points(
         theta_points=[-0.6, -0.4, 0.2, 0.4],
         info_targets=[[2.7, 3], [4, 4.3], [4, 4.3], [2.7, 3]],
@@ -102,10 +103,10 @@ if __name__ == "__main__":
 1. **Initialization**: The item pool is read, and a `FormBuilder` instance is created.
 2. **Form Variables**: The number of forms and items per form are defined.
 3. **Constraints**: Content constraints for domains and difficulty levels are added.
-4. **Information Constraints**: Information constraints based on specified theta points are implemented.
+4. **Information Target**: Information constraints based on specified theta points are implemented.
 5. **Solving the Problem**: The problem is solved using the CBC solver, and the results are printed.
 6. **Validation**: The selected items and their information sums are validated against the defined targets.
 
 ## Conclusion
 
-This example demonstrates how to effectively implement parallel information constraints in form assembly using the FlexATA package. By following the steps outlined, users can ensure that their forms meet specific information requirements while adhering to various constraints.
+This example demonstrates how to effectively implement build forms with parallel information using the FlexATA package. By following the steps outlined, users can ensure that their forms meet specific information requirements while adhering to various constraints.
